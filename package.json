@@ -1,0 +1,13 @@
+{
+  "name": "biznes-klub-reyting",
+  "version": "1.0.0",
+  "description": "Biznes Klub - Speaker Rating System",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "install-backend": "cd backend && npm install",
+    "build": "cd backend && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BiznesKlub — Biznes klub a'zolari uchun speaker baholash va reyting tizimi">
+  <title>BiznesKlub — Tizimga Kirish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <!-- ==================== LOGIN SAHIFASI ==================== -->
+  <div id="login-view" class="view active">
+    <div class="login-container">
+      <div class="login-left">
+        <div class="login-brand">
+          <div class="brand-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="12" fill="#0F1B4C"/>
+              <path d="M14 16h8v4h-8v-4zm0 6h12v4H14v-4zm0 6h16v4H14v-4zm18-12h4v16h-4V16z" fill="#F5A623"/>
+            </svg>
+          </div>
+          <h1 class="brand-name">BiznesKlub</h1>
+        </div>
+        <div class="login-hero">
+          <h2>Speaker Baholash<br><span class="gradient-text">va Reyting Tizimi</span></h2>
+          <p class="hero-desc">Biznes klub a'zolari uchun anonim baholash platformasi. Har hafta speakerlarni baholang va natijalarni kuzating.</p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">5</span>
+              <span class="stat-label">MEZON</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">ANONIM</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">∞</span>
+              <span class="stat-label">BEPUL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="login-right">
+        <div class="login-card">
+          <div class="login-card-header">
+            <h3>Tizimga kirish</h3>
+            <p>Email va parolingizni kiriting</p>
+          </div>
+          <form id="login-form" autocomplete="off">
+            <div class="form-group">
+              <label for="login-email">Email manzil</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M3 5l7 5 7-5M3 15h14V5H3v10z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="email" id="login-email" placeholder="sizning@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Parol</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="10" cy="13" r="1.5" fill="currentColor"/>
+                </svg>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+                <button type="button" class="toggle-password" onclick="togglePassword()">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="login-error" class="error-message" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+              <span>Kirish</span>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12m-4-4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL ==================== -->
+  <div id="admin-view" class="view" style="display:none;">
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-sm">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="#0F1B4C"/>
+            <path d="M14 16h8v4h-8v-4zm0 6h12v4H14v-4zm0 6h16v4H14v-4zm18-12h4v16h-4V16z" fill="#F5A623"/>
+          </svg>
+        </div>
+        <span class="sidebar-title">BiznesKlub</span>
+        <span class="badge badge-admin">ADMIN</span>
+      </div>
+      <div class="sidebar-menu">
+        <button class="nav-item active" data-tab="admin-members" onclick="switchAdminTab('admin-members')">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 9a3 3 0 100-6 3 3 0 000 6zm6 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM2 16c0-3 2-5 5-5s5 2 5 5m1-5c2.5 0 4 1.5 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>A'zolar</span>
+        </button>
+        <button class="nav-item" data-tab="admin-jadval" onclick="switchAdminTab('admin-jadval')">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M7 4v3m6-3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Jadval</span>
+        </button>
+        <button class="nav-item" data-tab="admin-baholar" onclick="switchAdminTab('admin-baholar')">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5 5.6.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.6-.8L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>Baholar</span>
+        </button>
+        <button class="nav-item" data-tab="admin-reyting" onclick="switchAdminTab('admin-reyting')">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 17V9h3v8H4zm4.5 0V5h3v12h-3zm4.5 0V3h3v14h-3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reyting</span>
+        </button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar" id="admin-avatar">A</div>
+          <div class="user-details">
+            <span class="user-name" id="admin-name">Admin</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="logout()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 17H4a1 1 0 01-1-1V4a1 1 0 011-1h3m6 11l4-4m0 0l-4-4m4 4H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+    <main class="main-content">
+      <!-- Admin: A'zolar -->
+      <div id="admin-members" class="tab-content active">
+        <div class="page-header">
+          <div>
+            <h1>A'zolar Boshqaruvi</h1>
+            <p class="page-subtitle">Klub a'zolarini qo'shish va boshqarish</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddMember()">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Yangi A'zo
+          </button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon blue"><svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M7 9a3 3 0 100-6 3 3 0 000 6zm6 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="stat-card-info">
+              <span class="stat-card-value" id="total-members">0</span>
+              <span class="stat-card-label">Jami a'zolar</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon gold"><svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5 5.6.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.6-.8L10 2z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="stat-card-info">
+              <span class="stat-card-value" id="total-speakers">0</span>
+              <span class="stat-card-label">Speakerlar</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green"><svg width="24" height="24" viewBox="0 0 20 20" fill="none"><path d="M3 10l5 5L17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="stat-card-info">
+              <span class="stat-card-value" id="total-admins">0</span>
+              <span class="stat-card-label">Adminlar</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>A'zolar ro'yxati</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Ism</th><th>Email</th><th>Rol</th><th>Sana</th><th>Amallar</th></tr>
+              </thead>
+              <tbody id="members-table-body">
+                <tr><td colspan="6" class="empty-state">Ma'lumotlar yuklanmoqda...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Jadval -->
+      <div id="admin-jadval" class="tab-content" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Darslar Jadvali</h1>
+            <p class="page-subtitle">Haftalik speaker jadvalini boshqarish</p>
+          </div>
+          <button class="btn btn-primary" onclick="showAddLesson()">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Yangi Dars
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Barcha darslar</h3>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr><th>#</th><th>Sana</th><th>Speaker</th><th>Mavzu</th><th>Holat</th><th>Amallar</th></tr>
+              </thead>
+              <tbody id="jadval-table-body">
+                <tr><td colspan="6" class="empty-state">Ma'lumotlar yuklanmoqda...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Baholar -->
+      <div id="admin-baholar" class="tab-content" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Baholar Statistikasi</h1>
+            <p class="page-subtitle">Darslar bo'yicha anonim baholar tahlili</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3>Darsni tanlang</h3>
+          </div>
+          <div class="form-group" style="padding: 0 24px 24px;">
+            <select id="baho-dars-select" class="select-input" onchange="loadBahoStats()">
+              <option value="">-- Darsni tanlang --</option>
+            </select>
+          </div>
+        </div>
+        <div id="baho-stats-container" style="display:none;">
+          <div class="stats-grid stats-grid-5">
+            <div class="stat-card"><div class="stat-card-info"><span class="stat-card-value" id="stat-content">-</span><span class="stat-card-label">Kontent</span></div></div>
+            <div class="stat-card"><div class="stat-card-info"><span class="stat-card-value" id="stat-delivery">-</span><span class="stat-card-label">Taqdimot</span></div></div>
+            <div class="stat-card"><div class="stat-card-info"><span class="stat-card-value" id="stat-vaqt">-</span><span class="stat-card-label">Vaqt</span></div></div>
+            <div class="stat-card"><div class="stat-card-info"><span class="stat-card-value" id="stat-yangilik">-</span><span class="stat-card-label">Yangilik</span></div></div>
+            <div class="stat-card"><div class="stat-card-info"><span class="stat-card-value" id="stat-umumiy">-</span><span class="stat-card-label">Umumiy</span></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Batafsil</h3>
+              <span class="badge" id="baho-count">0 ta baho</span>
+            </div>
+            <div id="baho-bars-container" class="baho-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Reyting -->
+      <div id="admin-reyting" class="tab-content" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Umumiy Reyting</h1>
+            <p class="page-subtitle">Barcha speakerlar reytingi</p>
+          </div>
+          <button class="btn btn-secondary" onclick="exportCSV()">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 3v10m0 0l-3-3m3 3l3-3M3 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div id="reyting-cards-admin" class="reyting-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== USER PANEL ==================== -->
+  <div id="user-view" class="view" style="display:none;">
+    <nav class="topbar">
+      <div class="topbar-left">
+        <div class="brand-icon-sm">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+            <rect width="48" height="48" rx="12" fill="#0F1B4C"/>
+            <path d="M14 16h8v4h-8v-4zm0 6h12v4H14v-4zm0 6h16v4H14v-4zm18-12h4v16h-4V16z" fill="#F5A623"/>
+          </svg>
+        </div>
+        <span class="topbar-title">BiznesKlub</span>
+      </div>
+      <div class="topbar-tabs">
+        <button class="tab-btn active" data-tab="user-joriy" onclick="switchUserTab('user-joriy')">🎯 Joriy Dars</button>
+        <button class="tab-btn" data-tab="user-reyting" onclick="switchUserTab('user-reyting')">🏅 Reyting</button>
+        <button class="tab-btn" data-tab="user-jadval" onclick="switchUserTab('user-jadval')">📅 Jadval</button>
+      </div>
+      <div class="topbar-right">
+        <div class="user-info-compact">
+          <span id="user-name-display">User</span>
+          <div class="avatar-sm" id="user-avatar">U</div>
+        </div>
+        <button class="btn-logout-sm" onclick="logout()" title="Chiqish">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7 17H4a1 1 0 01-1-1V4a1 1 0 011-1h3m6 11l4-4m0 0l-4-4m4 4H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="user-main">
+      <!-- Tab 1: Joriy Dars -->
+      <div id="user-joriy" class="tab-content active">
+        <div class="joriy-container">
+          <div id="joriy-dars-card" class="joriy-card">
+            <div class="joriy-card-empty">
+              <svg width="64" height="64" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="#c6c5d0" stroke-width="1.5"/><path d="M3 8h14M7 4v3m6-3v3" stroke="#c6c5d0" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p>Hozircha dars rejalashtirilmagan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Reyting -->
+      <div id="user-reyting" class="tab-content" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>🏅 Speaker Reytingi</h1>
+            <p class="page-subtitle">Barcha speakerlar natijasi</p>
+          </div>
+        </div>
+        <div id="reyting-cards-user" class="reyting-grid"></div>
+      </div>
+
+      <!-- Tab 3: Jadval -->
+      <div id="user-jadval" class="tab-content" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>📅 Darslar Jadvali</h1>
+            <p class="page-subtitle">Kelgusi va o'tgan darslar</p>
+          </div>
+        </div>
+        <div id="user-jadval-list" class="jadval-timeline"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== GLOBAL MODAL ==================== -->
+  <div id="global-modal" class="modal" style="display:none;">
+    <div class="modal-content" id="modal-body"></div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/user.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

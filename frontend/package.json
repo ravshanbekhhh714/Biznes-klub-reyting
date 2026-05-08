@@ -1,0 +1,8 @@
+{
+  "name": "biznes-klub-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx -y serve -l 3000 .",
+    "start": "npx -y serve ."
+  }
+}
