@@ -48,6 +48,12 @@ router.post('/', verifyToken, async (req, res) => {
   }
 });
 
+// O'rtacha hisoblash helper
+function avg(arr) {
+  if (arr.length === 0) return 0;
+  return parseFloat((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2));
+}
+
 // GET /api/baho/:jadval_id — Dars bo'yicha baholar (admin)
 router.get('/:jadval_id', verifyToken, isAdmin, async (req, res) => {
   try {
