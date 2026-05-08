@@ -1,7 +1,7 @@
 // API konfiguratsiyasi
 const isProduction = !window.location.hostname.includes('localhost');
 const CONFIG = {
-  API_URL: isProduction ? '/api' : 'http://localhost:5005/api',
+  API_URL: isProduction ? 'https://biznes-klub-reyting-production.up.railway.app/api' : 'http://localhost:5005/api',
   TOKEN_KEY: 'biznes_klub_token',
   USER_KEY: 'biznes_klub_user',
 };
